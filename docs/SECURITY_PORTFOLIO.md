@@ -114,6 +114,14 @@ python -X utf8 -m doclab.race_diagnostics
 
 ## Compliance RAG Assistant：可持久更新的合规证据问答
 
+0.9把材料核验变为显式字段合同：[设计/API/使用/升级](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/STRUCTURED_FACTS.md) · [合成证据](https://github.com/carb6661/compliance-rag-assistant/blob/main/examples/evaluation/structured-facts.json) · [39项专项](https://github.com/carb6661/compliance-rag-assistant/blob/main/tests/test_facts.py) · [背景/问题/方案/简历](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/PROJECT_STORY.md)。
+
+维护者标记来源块中的证据/值区间并定义subject/property，服务端切片生成值/引用与scope，不接受客户端自报答案；SQL先来源授权，全字段覆盖且无字面冲突才返回supported。标记集合独立CAS/ABA、revision/审计同事务、正文/配置换版及删除重建清除。完整479项本地测试，真实SQLite/ASGI新灯塔流程完整返回21天/150天，缺失/部分/错范围/授权冲突均空answers；实际Uvicorn HTTP标记→来源授权返回180天→换版清1卡→删除后5事件。真实BGE仅回归，未调用真实LLM。
+
+可展示AI业务合同、来源授权、证据生命周期和事务一致性。此模式要求显式字段，不做自然语言映射、不证明操作者标签/否定/条件语义或来源真伪；新计划AI辅助原创，非独立人工审核，不把演示写成消除幻觉或旧18题效果提升。原自由问答仍仅拒2/8，真实IdP、归档/恢复、独立审核仍待做；schema5只验证临时迁移，没有改用户私有库。以下为历史成果。
+
+[0.9功能CI](https://github.com/carb6661/compliance-rag-assistant/actions/runs/47608076509)对应9943c55，Windows/Linux × Python3.11/3.12/3.13六组各479项通过，pip check、新字段演示和原真实HTTP流程通过；旧18题门禁仍FAILED。95个拟公开文件有11处扫描匹配，逐项确认运行时生成/环境读取/设置引用/合成测试，无真实凭据字面量，未写成0匹配。
+
 0.8继续深化资料治理：[同事务维护记录/分页/导出/升级](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/MAINTENANCE_AUDIT.md) · [固定合成证据](https://github.com/carb6661/compliance-rag-assistant/blob/main/examples/evaluation/maintenance-audit.json) · [55项专项回归](https://github.com/carb6661/compliance-rag-assistant/blob/main/tests/test_audit.py) · [背景/问题/方案/简历](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/PROJECT_STORY.md)。
 
 来源创建/实际替换/删除/读ACL替换与事件同SQLite事务，API actor由认证lease注入、本地调用标local；前后摘要及读者列表保留且不复制正文/凭据。440项本地测试：四类事件插入前后故障全量回滚、并发CAS/容量、独立schema3无回填迁移/回滚、伪造actor及提交后响应失败。真实Uvicorn回环HTTP导出删除后4事件；52事件实际ASGI按50+2分页，固定上界排除后续提交，失败/超限导出不覆盖文件。
