@@ -114,6 +114,14 @@ python -X utf8 -m doclab.race_diagnostics
 
 ## Compliance RAG Assistant：可持久更新的合规证据问答
 
+0.10处理单位表达与证据派生值：[合同/语法/API/边界](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/DURATION_COMPARISON.md) · [合成报告](https://github.com/carb6661/compliance-rag-assistant/blob/main/examples/evaluation/fixed-duration.json) · [59项专项](https://github.com/carb6661/compliance-rag-assistant/blob/main/tests/test_durations.py) · [背景/问题/方案/简历](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/PROJECT_STORY.md)。
+
+默认literal保持，客户端每字段显式fixed-duration才按有界语法/精确有理数对齐72小时与3天、90分钟与1.5小时；原quote/value不改写，规范量为字符串分数。完整538项本地测试、真实HTTP合成180天换算，ASGI+SQLite验证多来源、月单位不可比较整组拒答、隐藏来源及第6候选、精度/JSON边界与撤标清空。数据库schema5和旧记录保持，无新依赖/迁移；真实BGE只回归，未调用真实LLM。
+
+可展示AI业务合同、输入校验、证据/派生数据分离和授权前置。固定天不是日历天，数量相同不证明两个要求等价；明确保留操作者截掉“至少”等条件时仍接受的限制例。新资料/计划AI辅助原创，非独立人工或生产质量评测；旧18题仍2/8拒答，字段语义/独立审核/IdP/归档与恢复仍待做。以下为历史成果。
+
+[0.10功能CI](https://github.com/carb6661/compliance-rag-assistant/actions/runs/48965755343)对应a88e3ea，Windows/Linux × Python3.11/3.12/3.13六组各538项通过，pip check/新单位演示及原真实HTTP流程通过；旧18题门禁仍FAILED。101个拟公开文件有11处扫描匹配，逐项确认运行时生成/引用或合成测试，无真实凭据字面量，不写成0匹配。
+
 0.9把材料核验变为显式字段合同：[设计/API/使用/升级](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/STRUCTURED_FACTS.md) · [合成证据](https://github.com/carb6661/compliance-rag-assistant/blob/main/examples/evaluation/structured-facts.json) · [39项专项](https://github.com/carb6661/compliance-rag-assistant/blob/main/tests/test_facts.py) · [背景/问题/方案/简历](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/PROJECT_STORY.md)。
 
 维护者标记来源块中的证据/值区间并定义subject/property，服务端切片生成值/引用与scope，不接受客户端自报答案；SQL先来源授权，全字段覆盖且无字面冲突才返回supported。标记集合独立CAS/ABA、revision/审计同事务、正文/配置换版及删除重建清除。完整479项本地测试，真实SQLite/ASGI新灯塔流程完整返回21天/150天，缺失/部分/错范围/授权冲突均空answers；实际Uvicorn HTTP标记→来源授权返回180天→换版清1卡→删除后5事件。真实BGE仅回归，未调用真实LLM。
