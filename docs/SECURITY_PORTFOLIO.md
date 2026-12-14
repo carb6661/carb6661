@@ -114,6 +114,19 @@ python -X utf8 -m doclab.race_diagnostics
 
 ## Compliance RAG Assistant：可持久更新的合规证据问答
 
+0.11补知识库私有恢复：[流程/信任边界/CLI/切换清单](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/RECOVERY.md) · [合成证据](https://github.com/carb6661/compliance-rag-assistant/blob/main/examples/evaluation/private-recovery.json) · [46项专项](https://github.com/carb6661/compliance-rag-assistant/blob/main/tests/test_recovery.py) · [复盘与简历模板](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/PROJECT_STORY.md)。
+
+完整584项本地测试，实际SQLite/WAL/ASGI及真实CLI子进程：一致快照、严格manifest/摘要/外键/历史边界、复制后重校验、全新目录与最终发布；恢复切换instance，清读ACL/字段/trace并同事务追加恢复事件，保留原文/块/向量和历史。备份revision3后原库撤权到4，恢复也到4但身份不同，旧三个ETag412/审计游标409；重授ACL后还需字段重审才返回21天。审计前后故障回滚、满额与回执失败不发布，4个竞争恢复仅1个创建者。可选真实512维BGE在禁socket/DNS下验证实际向量/模型身份保留，重授前三检索模式全拒，重授后hit/score相同。
+
+可展示安全数据生命周期、撤权/维护epoch、事务故障恢复及可核验运维能力。仅本地可信私有bundle，含全部资料与授权摘要，不是恶意SQLite沙箱；无加密/自动隔离旧服务/选主或硬RPO/RTO，外部身份策略需人工复核，maintainer/可信SDK仍可读全库。10,000事件上限仍阻断恢复新增事件，正式归档待做；AI辅助原创合成实验，非生产灾备/真实LLM/独立人工效果，旧18题拒答2/8不变。
+
+[0.11功能CI](https://github.com/carb6661/compliance-rag-assistant/actions/runs/49270949487)对应b973389，Windows/Linux × Python3.11/3.12/3.13六组各584项通过、pip check通过，新恢复演示及旧真实HTTP流程通过；旧18题质量诊断仍FAILED。106个拟公开文件扫描11条匹配逐项核查为运行时生成/配置引用/合成测试，无真实凭据或受限资料上传，不写成0匹配。
+
+```bash
+python -X utf8 -m compliance_rag.recovery_demo
+python -X utf8 -m pytest tests/test_recovery.py -q
+```
+
 0.10处理单位表达与证据派生值：[合同/语法/API/边界](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/DURATION_COMPARISON.md) · [合成报告](https://github.com/carb6661/compliance-rag-assistant/blob/main/examples/evaluation/fixed-duration.json) · [59项专项](https://github.com/carb6661/compliance-rag-assistant/blob/main/tests/test_durations.py) · [背景/问题/方案/简历](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/PROJECT_STORY.md)。
 
 默认literal保持，客户端每字段显式fixed-duration才按有界语法/精确有理数对齐72小时与3天、90分钟与1.5小时；原quote/value不改写，规范量为字符串分数。完整538项本地测试、真实HTTP合成180天换算，ASGI+SQLite验证多来源、月单位不可比较整组拒答、隐藏来源及第6候选、精度/JSON边界与撤标清空。数据库schema5和旧记录保持，无新依赖/迁移；真实BGE只回归，未调用真实LLM。
