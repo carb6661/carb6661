@@ -114,6 +114,17 @@ python -X utf8 -m doclab.race_diagnostics
 
 ## Compliance RAG Assistant：可持久更新的合规证据问答
 
+0.12：[条件原文、API、升级](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/FACT_CONTEXT.md) · [真实ASGI/SQLite合成重放](https://github.com/carb6661/compliance-rag-assistant/blob/main/examples/evaluation/fact-context.json) · [19项专项](https://github.com/carb6661/compliance-rag-assistant/blob/main/tests/test_fact_context.py) · [背景、问题、解决方案与简历模板](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/PROJECT_STORY.md)。
+
+[0.12功能CI](https://github.com/carb6661/compliance-rag-assistant/actions/runs/50603418641)对应 `6285dba`，Windows/Linux × Python 3.11/3.12/3.13六组各603项通过。六组都重现了原18题中6条不受支持的回答及质量诊断 `FAILED`；工程CI通过不表示该语义门禁通过。
+
+可展示安全资料治理与条件证据合同：先来源授权、再资料范围和条件选择、最后判冲突和发布前复核。原合成示例把72小时和6小时判冲突；重审条件后可按两种状态分别引用。漏选、无同键证据、同键逐字文本不一致时整组拒答，不从未标条件卡回退。隐藏来源不参与决策，第6条候选也检查。603项本地测试通过；旧真实HTTP、真实本地BGE恢复回归与新ASGI专项分别验证。schema6不改旧卡片；必须停旧读写，旧程序重开新库拒绝，恢复仍清审批。条件键和坐标是AI辅助合成审核计划，不能证明真实状态、完整语义或独立人审；未调用真实LLM，旧18题仍仅拒2/8。
+
+```bash
+python -X utf8 -m compliance_rag.fact_context_demo
+python -X utf8 -m pytest tests/test_fact_context.py -q
+```
+
 0.11补知识库私有恢复：[流程/信任边界/CLI/切换清单](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/RECOVERY.md) · [合成证据](https://github.com/carb6661/compliance-rag-assistant/blob/main/examples/evaluation/private-recovery.json) · [46项专项](https://github.com/carb6661/compliance-rag-assistant/blob/main/tests/test_recovery.py) · [复盘与简历模板](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/PROJECT_STORY.md)。
 
 完整584项本地测试，实际SQLite/WAL/ASGI及真实CLI子进程：一致快照、严格manifest/摘要/外键/历史边界、复制后重校验、全新目录与最终发布；恢复切换instance，清读ACL/字段/trace并同事务追加恢复事件，保留原文/块/向量和历史。备份revision3后原库撤权到4，恢复也到4但身份不同，旧三个ETag412/审计游标409；重授ACL后还需字段重审才返回21天。审计前后故障回滚、满额与回执失败不发布，4个竞争恢复仅1个创建者。可选真实512维BGE在禁socket/DNS下验证实际向量/模型身份保留，重授前三检索模式全拒，重授后hit/score相同。
