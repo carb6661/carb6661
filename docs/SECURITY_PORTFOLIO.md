@@ -114,6 +114,12 @@ python -X utf8 -m doclab.race_diagnostics
 
 ## Compliance RAG Assistant：可持久更新的合规证据问答
 
+0.13 用离线双人校对发现评测草稿的错误参考答案。公开潮池案例的原草稿引用交接记录的45天，两份模拟评审都选归档目录的90天，比较器标出草稿分歧。五题结果为1题接受，另有待定、答拒分歧、锚点分歧和草稿分歧各1题。工程证据包含原文与范围绑定、问题包指纹、完整提交、不覆盖写入和敏感内容隔离。[操作手册](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/QUALITY_REVIEW.md) · [五题报告](https://github.com/carb6661/compliance-rag-assistant/blob/main/examples/evaluation/quote-review.json) · [复盘与简历模板](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/PROJECT_STORY.md)
+
+623项本地测试通过，含20项新增专项。wheel内CLI可复现退出3和报告。获许可的私有草稿走本地抽取，测试用合成资料验证在读取生成设置前拒绝LLM路径。标注为AI辅助模拟提交，审阅独立性、身份和证据完整性由组织者核对。
+
+提交 `23a8440` 在Windows和Linux的Python 3.11、3.12、3.13六组环境各通过623项测试。六组均复现合成校对门禁退出3及原问答质量诊断，工程CI成功表明两份诊断可重放。[0.13 CI记录](https://github.com/carb6661/compliance-rag-assistant/actions/runs/50738340120)
+
 0.12：[条件原文、API、升级](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/FACT_CONTEXT.md) · [真实ASGI/SQLite合成重放](https://github.com/carb6661/compliance-rag-assistant/blob/main/examples/evaluation/fact-context.json) · [19项专项](https://github.com/carb6661/compliance-rag-assistant/blob/main/tests/test_fact_context.py) · [背景、问题、解决方案与简历模板](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/PROJECT_STORY.md)。
 
 [0.12功能CI](https://github.com/carb6661/compliance-rag-assistant/actions/runs/50603418641)对应 `6285dba`，Windows/Linux × Python 3.11/3.12/3.13六组各603项通过。六组都重现了原18题中6条不受支持的回答及质量诊断 `FAILED`；工程CI通过不表示该语义门禁通过。
