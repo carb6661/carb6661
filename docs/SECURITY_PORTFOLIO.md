@@ -114,6 +114,12 @@ python -X utf8 -m doclab.race_diagnostics
 
 ## Compliance RAG Assistant：可持久更新的合规证据问答
 
+0.14增加 `POST /v1/evidence`，普通读者可核对当前获准引用的精确原文、行号及同块上下文。合成案例在“回放记录保留46天”前后写有隔离演练限制，reader完整来源读取403，原文核验200，隐藏来源、换版旧引用和撤权后404。新接口复用任务额度和SQL来源授权，发布前复核修订。 [接口与资产边界](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/EVIDENCE_REPLAY.md) · [流程报告](https://github.com/carb6661/compliance-rag-assistant/blob/main/examples/evaluation/evidence-replay.json) · [复盘与简历模板](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/PROJECT_STORY.md)
+
+658项本地测试通过，含35项新增专项。Unicode坐标、行号、高亮、相邻安全类截断、隐藏元数据损坏、凭据轮换、换版与恢复、读取只读及撤权复核均有回归，真实Uvicorn HTTP验证200/404，wheel导入确认路由及schema。可展示对象授权、证据溯源和版本一致性。样例为AI辅助原创合成，来源真实性及条件语义需独立人工核对。
+
+提交 `94f9e83` 的Windows/Linux × Python3.11/3.12/3.13六组工程CI成功，包含新原文核验流程和原校对及问答诊断。 [0.14 CI记录](https://github.com/carb6661/compliance-rag-assistant/actions/runs/51241244750)
+
 0.13 用离线双人校对发现评测草稿的错误参考答案。公开潮池案例的原草稿引用交接记录的45天，两份模拟评审都选归档目录的90天，比较器标出草稿分歧。五题结果为1题接受，另有待定、答拒分歧、锚点分歧和草稿分歧各1题。工程证据包含原文与范围绑定、问题包指纹、完整提交、不覆盖写入和敏感内容隔离。[操作手册](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/QUALITY_REVIEW.md) · [五题报告](https://github.com/carb6661/compliance-rag-assistant/blob/main/examples/evaluation/quote-review.json) · [复盘与简历模板](https://github.com/carb6661/compliance-rag-assistant/blob/main/docs/PROJECT_STORY.md)
 
 623项本地测试通过，含20项新增专项。wheel内CLI可复现退出3和报告。获许可的私有草稿走本地抽取，测试用合成资料验证在读取生成设置前拒绝LLM路径。标注为AI辅助模拟提交，审阅独立性、身份和证据完整性由组织者核对。
